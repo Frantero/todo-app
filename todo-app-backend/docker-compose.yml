@@ -1,0 +1,21 @@
+services:
+  database:
+    image: postgres:17
+    ports:
+      - 5432:5432
+
+    environment:
+      POSTGRES_USER: "todo_user"
+      POSTGRES_PASSWORD: "todo_password"
+      POSTGRES_DB: "todo_db"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+  backend:
+    build: .
+    ports:
+      - "8080:8000"
+
+volumes:
+    postgres_data:
