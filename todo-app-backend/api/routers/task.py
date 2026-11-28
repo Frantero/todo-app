@@ -7,10 +7,10 @@ from schemas.task import (
 )
 
 from services.task import TaskServise
-from api.dependense import get_task_service
+from api.dependense import get_task_service, api
 
 
-router = APIRouter(prefix="/tasks", tags=["task"])
+router = APIRouter(prefix=api.prefix.task, tags=api.tags.task)
 
 
 

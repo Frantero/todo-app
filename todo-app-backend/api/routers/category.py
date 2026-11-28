@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends
 
-from api.dependense import get_category_service
+from api.dependense import get_category_service, api
 
 from services.category import CategoryService
+
 from schemas.category import (
     CategorieRead,
     CategoryUpdate,
@@ -10,8 +11,7 @@ from schemas.category import (
 )
 
 
-
-router = APIRouter(prefix="/categories", tags=["category"])
+router = APIRouter(prefix=api.prefix.category, tags=api.tags.category)
 
 
 @router.get("")

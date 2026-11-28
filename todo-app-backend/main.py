@@ -17,7 +17,6 @@ from api.routers.category import router as category_router
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-
     yield
     
 
@@ -27,12 +26,12 @@ app.include_router(category_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.middleware.origins,
+    allow_credentials=settings.middleware.credentials,
+    allow_methods=settings.middleware.methods,
+    allow_headers=settings.middleware.headers,
 )
 
 
 if "__main__" == __name__:
-    uvicorn.run("main:app", host="127.0.0.1", port=8080, reload=True) 
+    uvicorn.run("main:app", host="0.0.0.0", port=8080, reload=True) 
