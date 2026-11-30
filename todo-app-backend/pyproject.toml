@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-app-backend"
+version = "0.1.0"
+description = "Todo app backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "redis>=5.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "cache*", "app*", "api*", "models*", "services*"]

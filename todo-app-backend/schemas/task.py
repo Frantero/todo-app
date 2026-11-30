@@ -1,6 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 class TasksGet(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: str
     title: str
     completed: bool

@@ -4,7 +4,7 @@ from core.config import settings
 
 db = settings.db
 
-url = f"postgresql+asyncpg://{db.POSTGRES_USER}:{db.POSTGRES_PASSWORD}@database:{db.PORT}/{db.POSTGRES_DB}"
+url = f"postgresql+asyncpg://{db.POSTGRES_USER}:{db.POSTGRES_PASSWORD}@{db.POSTGRES_HOST}:{db.PORT}/{db.POSTGRES_DB}"
 
 engine = create_async_engine(url, echo=True)
 async_session = async_sessionmaker(engine, expire_on_commit=False)

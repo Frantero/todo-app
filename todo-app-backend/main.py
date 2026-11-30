@@ -24,12 +24,14 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(task_router)
 app.include_router(category_router)
 
+middleware = settings.middleware
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.middleware.origins,
-    allow_credentials=settings.middleware.credentials,
-    allow_methods=settings.middleware.methods,
-    allow_headers=settings.middleware.headers,
+    allow_origins=middleware.origins,
+    allow_credentials=middleware.credentials,
+    allow_methods=middleware.methods,
+    allow_headers=middleware.headers,
 )
 
 
